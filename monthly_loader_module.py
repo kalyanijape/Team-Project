@@ -1,3 +1,4 @@
+
 import os
 import re
 from datetime import datetime, timezone
@@ -26,6 +27,19 @@ def load_monthly_complaints(
         raise FileNotFoundError(f"CSV file not found: {csv_path}")
 
     df = pd.read_csv(csv_path)
+
+    # Handle empty CSV files before opening the database
+    if df.empty:
+        return {
+            "run_id": run_id,
+            "source_file": source_file,
+            "month_key": month_key,
+            "rows_read": 0,
+            "rows_loaded": 0,
+            "rows_set_aside": 0,
+            "status": "EMPTY_FILE",
+        }
+
     rows_read = len(df)
 
     id_candidates = [
