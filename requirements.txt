@@ -1,1 +1,2 @@
-# Libraries yahan likhenge
+duckdb
+pandas
